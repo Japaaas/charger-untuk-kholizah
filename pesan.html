@@ -1,0 +1,485 @@
+ <!-- SECTION LIST / PESAN (Meniru 'special events') -->
+        <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kholizah Nur Azizah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Konfigurasi warna khusus terinspirasi dari gambar */
+        :root {
+            --bg-cream: #f4eee0; /* Warna dasar krem */
+            --bg-pink: #f4d0d9; /* Warna pink untuk aksen/awan */
+            --text-brown: #5d4037; /* Warna teks cokelat gelap */
+            --accent-border: #a1887f; /* Warna untuk garis luar melengkung */
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif; /* Font kasual dan lucu */
+            overflow-x: hidden; /* Mencegah scroll horizontal akibat elemen animasi */
+            position: relative;
+        }
+
+        /* 
+           Background stars yang berputar/bergerak, 
+           mengadopsi elemen dekoratif dari gambar referensi 
+        */
+        .bg-star {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: transparent;
+            border-radius: 50%;
+            border: 1px solid rgba(161, 136, 127, 0.4); /* Garis tipis cokelat muda */
+            z-index: -1;
+            pointer-events: none; /* Agar tidak menghalangi klik */
+        }
+
+        /* Bintang 4 sudut di tengah garis */
+        .bg-star::after {
+            content: "✦";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: rgba(161, 136, 127, 0.5);
+        }
+
+        /* Animasi rotasi halus untuk dekorasi background */
+        @keyframes rotateStar {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .bg-star-1 { top: 10%; left: -5%; animation: rotateStar 20s linear infinite; }
+        .bg-star-2 { top: 40%; right: -5%; width: 200px; height: 200px; animation: rotateStar 25s linear infinite reverse; }
+        .bg-star-3 { top: 70%; left: -10%; animation: rotateStar 22s linear infinite; }
+
+        /* Animasi melayang (floating) untuk elemen gambar/kotak */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .floating-delay {
+            animation: float 5s ease-in-out infinite 1s; /* Sedikit berbeda waktunya */
+        }
+
+        /* Animasi detak (pulse) untuk tombol atau elemen khusus */
+        @keyframes pulse-soft {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse-btn {
+            animation: pulse-soft 3s ease-in-out infinite;
+        }
+
+        /* --- Gaya khusus untuk meniru section awan/gelombang pink --- */
+        .cloud-section {
+            background-color: var(--bg-pink);
+            position: relative;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+            border-top: 3px solid var(--accent-border);
+            border-bottom: 3px solid var(--accent-border);
+        }
+
+        /* Membuat lengkungan awan di atas (CSS trik sederhana) */
+        .cloud-section::before {
+            content: "";
+            position: absolute;
+            top: -30px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-image: radial-gradient(circle, var(--bg-pink) 30px, transparent 31px);
+            background-size: 60px 60px; /* Jarak antar bulatan */
+            background-position: 0 0;
+            /* Untuk border melengkung, agak rumit dengan CSS murni, tapi ini memberikan efek awan */
+        }
+
+        /* Gaya untuk gambar berbentuk lingkaran dengan border di sekitar (seperti orbit) */
+        .orbit-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .center-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid var(--accent-border);
+            z-index: 10;
+        }
+
+        /* Lingkaran orbit melingkari gambar utama */
+        .orbit-path {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--accent-border);
+            border-radius: 50%;
+            z-index: 5;
+        }
+
+        /* Gambar kecil yang ada di orbit */
+        .orbit-item {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-border);
+            z-index: 15;
+            background-color: white;
+        }
+
+        /* Penempatan manual untuk item orbit menyerupai gambar */
+        .orbit-item-1 { top: 0; left: 10%; }
+        .orbit-item-2 { bottom: 10%; left: 0; }
+        .orbit-item-3 { top: 30%; right: -30px; }
+
+        /* Teks melengkung di atas gambar (simulasi dengan SVG untuk kesederhanaan) */
+        .curved-text-container {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 350px;
+            height: 150px;
+            z-index: 20;
+        }
+
+        /* Label dengan bentuk pil/kapsul dengan border ganda */
+        .pill-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--text-brown);
+            border-radius: 9999px;
+            position: relative;
+            background-color: transparent;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        
+        .pill-label::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 1px solid var(--accent-border);
+            border-radius: 9999px;
+        }
+
+        /* Section Gallery */
+        .gallery-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--text-brown);
+            text-align: center;
+            letter-spacing: 5px;
+            margin-bottom: 2rem;
+            text-shadow: 4px 4px 0px var(--bg-pink); /* Efek retro shadow */
+        }
+
+        /* Kartu dengan bentuk awan bergerigi */
+        .scalloped-card {
+            background-color: var(--bg-pink);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 2px solid var(--accent-border);
+            position: relative;
+            text-align: center;
+            /* Efek bayangan sederhana */
+            box-shadow: 4px 4px 0px rgba(93, 64, 55, 0.2);
+        }
+
+        /* Layout Musik Player */
+        .music-player-fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: white;
+            border: 2px solid var(--text-brown);
+            border-radius: 30px;
+            padding: 10px 20px;
+            box-shadow: 4px 4px 0px var(--bg-pink);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .music-player-fixed:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Menyembunyikan default audio player dan membuat tombol custom sederhana */
+        audio {
+            display: none;
+        }
+        
+        .play-btn {
+            background: none;
+            border: none;
+            color: var(--text-brown);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+    </style>
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <div class="pill-label">Pesan Untukmu</div>
+            </div>
+
+            <div class="border-t border-b border-[#a1887f] py-4 relative">
+                <!-- Baris 1 -->
+                <div class="flex flex-col md:flex-row justify-between items-center py-4 border-b border-dashed border-[#a1887f]">
+                    <div class="flex items-center gap-4 mb-4 md:mb-0">
+                        <!-- GANTI GAMBAR DI SINI -->
+                        <img src="pictures/kholiz2.jpg" alt="Gambar Kiri" class="w-24 h-20 object-cover rounded-xl border border-[#a1887f] floating">
+                        <div class="text-center md:text-left flex-1 max-w-md px-4">
+                            <h3 class="font-bold text-xl mb-1 uppercase">Semangat Terusss!</h3>
+                            <p class="text-sm opacity-80">Hai mak, cape yaa? Hihii, hey tenang it's just dunia. Gapapa yaa, cape2 duluu, biar selesai, biar berlalu dengan nilai. Semangatt!!</p>
+                        </div>
+                    </div>
+                    <span class="text-2xl text-[#a1887f]">✧</span>
+                </div>
+
+                <!-- Baris 2 -->
+                <div class="flex flex-col md:flex-row-reverse justify-between items-center py-4 mt-4">
+                    <div class="flex flex-row-reverse md:flex-row items-center gap-4 mb-4 md:mb-0">
+                         <!-- GANTI GAMBAR DI SINI -->
+                        <img src="pictures/kholiz3.jpg" alt="Gambar Kanan" class="w-24 h-20 object-cover rounded-xl border border-[#a1887f] floating-delay">
+                        <div class="text-center md:text-right flex-1 max-w-md px-4">
+                            <h3 class="font-bold text-xl mb-1 uppercase">Jangan Lupa Istirahat</h3>
+                            <p class="text-sm opacity-80">Secape apapun kamu, jangan sampe cape buat makan dan minum yang cukup! Sehat-sehat makk wkwkkw❤️</p>
+                        </div>
+                    </div>
+                     <span class="text-2xl text-[#a1887f]">✧</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION AWAN PINK (Meniru 'loyalty program') -->
+        <section class="cloud-section -mx-4 sm:-mx-10 px-4 sm:px-10 text-center flex flex-col items-center">
+            <!-- Ilustrasi Beruang Lucu di Atas Awan -->
+            <!-- Kamu bisa ganti url gambar ini dengan ilustrasi beruang atau karakter lucu lainnya -->
+            <img src="pictures/coquette.jpg" alt="Karakter Lucu" class="w-32 h-32 rounded-full border-4 border-[#5d4037] -mt-20 mb-6 bg-white object-cover floating">
+            
+            <div class="pill-label mb-6 bg-white">Mak e tetap Kholizah, yang keren.</div>
+            
+            <p class="max-w-xl mx-auto mb-8">
+                Dear Kholizah,<br>
+                Gapapa banget ngab mata tinggal 5 watt, suara tinggal 3 dB, tenaga tinggal 1%. Setidaknya, kamu udah melewati satu hari ini, dan menyapa esok dengan mak e yang:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-2xl mx-auto w-full">
+                <div class="bg-white/50 p-4 border border-[#a1887f] rounded-2xl border-dashed">
+                    <div class="text-[#a1887f] mb-2 font-bold uppercase text-sm">Perfect</div>
+                    <p class="text-sm">Kamu selalu mengusahakan yang terbaik di banyak hal yang kamu lakuin. Itu keren banget!</p>
+                </div>
+                <div class="bg-white/50 p-4 border border-[#a1887f] rounded-2xl border-dashed">
+                    <div class="text-[#a1887f] mb-2 font-bold uppercase text-sm">Struggle</div>
+                    <p class="text-sm">Makasih ya mak karena masih struggle mempertahankan prinsipmu! Semoga selalu dijaga oleh Allah</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION GALLERY -->
+        <section class="mb-20 mt-10">
+            <h2 class="gallery-title">Semangat, Oliz!</h2>
+            
+            <!-- Grid Gallery (Meniru layout acak/terpotong) -->
+            <div class="flex h-80 gap-2 overflow-hidden px-2 py-4">
+                <!-- Kolom tipis -->
+                <div class="w-1/12 h-full bg-gray-300 rounded-full overflow-hidden border border-[#a1887f]">
+                    <!-- GANTI GAMBAR DI SINI -->
+                    <img src="pictures/panjang1.jpg" alt="Galeri 1" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="w-1/12 h-full bg-gray-300 rounded-full overflow-hidden border border-[#a1887f] mt-4">
+                    <!-- GANTI GAMBAR DI SINI -->
+                    <img src="pictures/panjang2.jpg" alt="Galeri 2" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                
+                <!-- Kolom Utama Lebar (tengah) -->
+                <div class="w-6/12 h-full bg-pink-200 rounded-[2rem] overflow-hidden border-2 border-[#a1887f] relative group">
+                    <!-- GANTI GAMBAR DI SINI -->
+                    <img src="pictures/6294102207120479444.jpg" alt="Galeri Utama" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                         <span class="bg-white text-xs px-3 py-1 rounded-full font-bold">DRAG / GESER</span>
+                    </div>
+                </div>
+
+                <!-- Kolom tipis -->
+                <div class="w-1/12 h-full bg-gray-300 rounded-full overflow-hidden border border-[#a1887f] -mt-2">
+                     <!-- GANTI GAMBAR DI SINI -->
+                    <img src="pictures/panjang3.jpg" alt="Galeri 3" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="w-1/12 h-full bg-gray-300 rounded-full overflow-hidden border border-[#a1887f] mt-2">
+                     <!-- GANTI GAMBAR DI SINI -->
+                    <img src="pictures/panjang4.jpg" alt="Galeri 4" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div class="w-1/12 h-full bg-gray-300 rounded-full overflow-hidden border border-[#a1887f]">
+                     <!-- GANTI GAMBAR DI SINI -->
+                    <img src="pictures/6294102207120479387.jpg" alt="Galeri 5" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION REVIEWS (Pesan-pesan pendek) -->
+        <section class="mb-16">
+            <div class="text-center mb-8">
+                <div class="pill-label">Kicau-kicau mania</div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Kartu 1 -->
+                <div class="scalloped-card floating">
+                    <div class="text-xs uppercase font-bold mb-2">Dari Japa</div>
+                    <p class="text-xs mb-3">"Rasa syukur sedang meloncat-loncat sekarang, membawa ke ruang waktu lampau yang samar samar. Dua dasawarsa lebih dua terlewat secepat lari kuda, hingga si penunggang seringkali terbanting banting ke kanan ke kiri bahkan terbentur ke tanah.
+
+Ah, sudah jutaan tapak, rupanya. Aku selalu berterimakasih kepada ibu yang bersedia susah payah melahirkan seorang Kholizah. Dengan banyak kebahagiaan, banyak harapan, serta banyak do’a. Walau seringkali lututnya terluka, berulang kali melakukan kesalahan yang sama, tapi selamat! Selamat kamu, sudah melewati semuanya."</p>
+                    <div class="text-[#a1887f] tracking-widest text-sm">★★★★★</div>
+                </div>
+                
+                <!-- Kartu 2 -->
+                <div class="scalloped-card floating-delay">
+                    <div class="text-xs uppercase font-bold mb-2">Martin Edwards</div>
+                    <p class="text-xs mb-3">"Seburuk apapun halaman sebenarnya, langkahmu tetap masa depan. Tugasmu hanya menjadi baik bukan menjadi sempurna. Hanya perlu menjadi lebih baik dari kemarin, bukan lebih baik dari orang lain."</p>
+                    <div class="text-[#a1887f] tracking-widest text-sm">★★★★★</div>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div class="scalloped-card floating">
+                    <div class="text-xs uppercase font-bold mb-2">Fathin Luthfi</div>
+                    <section style="height: 50px">
+                        
+                    </section>                    <section class="flex flex-wrap justify-center gap-6 pb-20">
+            <!-- GANTI GAMBAR DI SINI -->
+            
+            <img src="pictures/fathin.jpg" alt="Bawah 2" class="w-48 h-48 rounded-[2rem] object-cover border-2 border-[#a1887f] -mt-4">
+            
+        </section>
+                    
+                    <p class="text-xs mb-3">"Eh bercanda saja loh izul😚
+Yang udah semester akhirr semangtt iyahh semoga dimudahkan semuamuanya hehe sehattt selaluuu darlll🫶🏻
+
+Loveee u, salam hiphop🤞
+
+"</p>
+                    <div class="text-[#a1887f] tracking-widest text-sm">★★★★★</div>
+                </div>
+
+                <!-- Kartu 4 -->
+                <div class="scalloped-card floating-delay">
+                    <div class="text-xs uppercase font-bold mb-2">Dari Bitaaa</div>
+                    <p class="text-xs mb-3">"Halo ijul, kek nya kita udh lama bgt deh ga ketemu, main bareng, atau sekedar chatt an. jyujur macam ada something missing diantara kita berdua, berempat sm temen2 pondok yg lain, atau smpai berlima sm risma. btw aku masih simpen loh surat kecik dr kamu, yg kurang lebih tulisan singkat itu bikin aing nangis hahaha (sedikit alay smbil ngenang masa2 KMI gpp lah ya) - "dan tdk ada tpt bercerita adalah suatu hal yang menyedihkan". jul, aku kayak e udh hilang arah sejauh ini deh, smpek2 ada potongan cerita hidup bita yg ga kecerita ke km.. jul, walau aing mungkin ga sedeket kyk dlu, tp aku pengen ngucapin semangat yaa, semangat menjalani hari2 PPL, yang klo dipikir2 smbil ngurusin anak 20 biji lebih rasanya aku ga sanggup (nyah). main2 lagi yaa ke kos, atau sekedar makan bareng di luar, smbil sambat2 an gpp deh, penting sm es krim. semangat ya ijul. semoga kita masih punya waktu bercanda di tengah' repotnya hidup kita💅🏼🫶🏼☝🏼"</p>
+                    <div class="text-[#a1887f] tracking-widest text-sm">★★★★★</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN BAWAH SEPERTI GAMBAR MELINGKAR -->
+        <section class="flex flex-wrap justify-center gap-6 pb-20">
+            <!-- GANTI GAMBAR DI SINI -->
+            <img src="pictures/6294102207120479386 (1).jpg" alt="Bawah 1" class="w-40 h-40 rounded-full object-cover border-2 border-[#a1887f]">
+            <img src="pictures/6294102207120479390.jpg" alt="Bawah 2" class="w-48 h-48 rounded-[2rem] object-cover border-2 border-[#a1887f] -mt-4">
+            <img src="pictures/bersama.jpg" alt="Bawah 3" class="w-40 h-40 rounded-full object-cover border-2 border-[#a1887f]">
+        </section>
+
+     </main>
+
+    <!-- MUSIC PLAYER KECIL DI POJOK BAWAH -->
+    <div class="music-player-fixed">
+        <!-- 
+            CARA MENGGANTI LAGU:
+            Ganti link URL di dalam atribut src="" di bawah ini dengan link file musik (mp3/wav) langsung.
+            Sayangnya, link Youtube/Spotify biasa tidak bisa langsung diputar di tag audio HTML.
+            Kamu butuh link file audio langsung, atau membiarkan contoh di bawah.
+        -->
+        <audio id="bgMusic" loop>
+            <source src="music/musik.mp3" type="audio/mpeg">
+            Browser kamu tidak support audio tag.
+        </audio>
+        
+        <div class="flex flex-col">
+            <span class="text-xs font-bold leading-tight">Lagu Penyemangat 🎵</span>
+            <span class="text-[10px] opacity-70">Klik untuk putar/jeda</span>
+        </div>
+        
+        <button id="playBtn" class="play-btn ml-2">
+            <!-- Icon Play (SVG) -->
+            <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <!-- Icon Pause (SVG) - disembunyikan awalnya -->
+            <svg id="pauseIcon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Script Javascript Sederhana untuk Musik Player -->
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+
+        let isPlaying = false;
+
+        playBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+            } else {
+                // Mencoba memutar, beberapa browser memblokir autoplay jika tidak ada interaksi pengguna
+                let playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        // Playback dimulai
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                    })
+                    .catch(error => {
+                        // Autoplay diblokir, tangani dengan elegan
+                        console.log("Autoplay diblokir oleh browser. Pengguna harus berinteraksi dulu.");
+                    });
+                }
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+</html>
